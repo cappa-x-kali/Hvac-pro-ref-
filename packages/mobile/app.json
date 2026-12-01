@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.jminnovationlab.hvacproref",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#071427"
+      },
+      "edgeToEdgeEnabled": true,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "extra": {
+      "apiUrl": "https://hvacpro-6wr55ir-preview-4200.runable.site/",
+      "applicationId": "hvacpro-6wr55ir",
+      "runableAuthIssuer": "https://api.runable.com/api/auth"
+    },
+    "ios": {
+      "bundleIdentifier": "com.jminnovationlab.hvacproref",
+      "supportsTablet": true
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#050B16"
+    },
+    "name": "HVAC Pro Ref",
+    "slug": "hvac-pro-ref",
+    "version": "2.1.0",
+    "scheme": "runable-hvacpro-6wr55ir",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "HVAC Pro Ref accède à vos photos pour joindre des images (plaques signalétiques, installations) à vos fiches.",
+          "cameraPermission": "HVAC Pro Ref utilise la caméra pour photographier les plaques signalétiques et installations."
+        }
+      ]
+    ]
+  }
+}
