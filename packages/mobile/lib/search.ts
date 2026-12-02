@@ -31,7 +31,7 @@ export function searchModels(q: string, f: ModelFilters, custom: CustomModel[]) 
     if (f.brandIds?.length && !f.brandIds.includes(m.brandId)) return false;
     if (f.btu && m.btu !== f.btu && btuBucket(m.type, m.btu) !== f.btu) return false;
     if (f.refrigerant && m.refrigerant !== f.refrigerant) return false;
-    if (f.year && (m.yearFrom === undefined || m.yearFrom > f.year || (m.yearFrom === undefined ? "N/D" : m.yearTo ?? 9999) < f.year)) return false;
+    if (f.year && (m.yearFrom === undefined || m.yearFrom > f.year || (m.yearTo ?? 9999) < f.year)) return false;
     if (!n) return true;
     const hay = [m.indoor, m.outdoor ?? "", m.series, brandName(m), String(m.btu), m.refrigerant, (m as CustomModel).serial ?? "", m.zones ? "multi multizone multi-zone zones" : ""].join(" ");
     const hayClean = clean(hay);

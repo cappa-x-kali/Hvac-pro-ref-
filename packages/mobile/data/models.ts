@@ -343,10 +343,10 @@ function build(): Model[] {
     indoor: s.indoor, outdoor: s.outdoor, refrigerant: "R410A", btu: s.capacityRangeBtuh.cooling[1],
     voltage: s.voltage, kind: "Thermopompe murale",
   }));
-  const canairPairs: Model[] = manufacturerSpecs.filter(s => s.brandId === "canair" && s.indoor.includes("09H")).map(s => ({
+  const canairPairs: Model[] = manufacturerSpecs.flatMap(s => s.brandId === "canair" && s.indoor.includes("09H") ? [{
     id: `canair:${s.indoor}:${s.outdoor}`, brandId: "canair", type: "mural", series: "4C22",
     indoor: s.indoor, outdoor: s.outdoor, refrigerant: "R454B", btu: s.capacityRangeBtuh.cooling[1], voltage: s.voltage,
-  }));
+  }] : []);
   const haxxairAndGeneral: Model[] = manufacturerSpecs.filter(s => s.brandId === "haxxair" || s.brandId === "general").map(s => ({
     id: `${s.brandId}:${s.indoor}:${s.outdoor}`, brandId: s.brandId,
     type: s.brandId === "haxxair" ? "central" : "mural",

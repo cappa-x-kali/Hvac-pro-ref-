@@ -1590,7 +1590,7 @@ function hasGsDiagnostics(m: Parameters<typeof manufacturerSpecFor>[0]) {
 }
 
 // Count complete pairs of documented values, not merely the presence of a group.
-export function currentCoverageFor(s: { operatingCurrent?: { coolingRated?: number; heatingRated?: number; coolingMax?: number; heatingMax?: number; coolingMin?: number; heatingMin?: number }; ratedCurrent?: { cooling?: number; heating?: number } }) {
+export function currentCoverageFor(s: { brandId?: string; operatingCurrent?: { coolingRated?: number; heatingRated?: number; coolingMax?: number; heatingMax?: number; coolingMin?: number; heatingMin?: number }; ratedCurrent?: { cooling?: number; heating?: number } }) {
  const valid = (v: number | undefined) => typeof v === 'number' && Number.isFinite(v) && v > 0;
  const c = s.operatingCurrent;
  return {
@@ -1616,7 +1616,7 @@ export function manufacturerCoverage() {
 export function formatOperatingAmps(value: unknown): string {
  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? `${value} A` : 'N/D';
 }
-export function operatingAmpsFor(s: { operatingCurrent?: { coolingRated?: number; heatingRated?: number; coolingMax?: number; heatingMax?: number; coolingMin?: number; heatingMin?: number; starting?: number }; ratedCurrent?: { cooling?: number; heating?: number } }) {
+export function operatingAmpsFor(s: { brandId?: string; operatingCurrent?: { coolingRated?: number; heatingRated?: number; coolingMax?: number; heatingMax?: number; coolingMin?: number; heatingMin?: number; starting?: number }; ratedCurrent?: { cooling?: number; heating?: number } }) {
  const c = s.operatingCurrent;
  return { coolingMin: formatOperatingAmps(c?.coolingMin), coolingRated: formatOperatingAmps(c?.coolingRated ?? s.ratedCurrent?.cooling), coolingMax: formatOperatingAmps(c?.coolingMax), heatingMin: formatOperatingAmps(c?.heatingMin), heatingRated: formatOperatingAmps(c?.heatingRated ?? s.ratedCurrent?.heating), heatingMax: formatOperatingAmps(c?.heatingMax), starting: formatOperatingAmps(c?.starting) };
 }
@@ -1656,7 +1656,7 @@ export function manufacturerCoverageByBrand() {
 // Include catalog brands without enriched pairs; zero is coverage, not equipment data.
 export function manufacturerCoverageForCatalog(brandIds: readonly string[]) {
  const existing = manufacturerCoverageByBrand();
- const byId = new Map(existing.map(row => [row.brandId, row]));
+ const byId = new Map<string, (typeof existing)[number]>(existing.map(row => [row.brandId, row]));
  return [...new Set([...brandIds, ...byId.keys()])].sort().map(brandId => byId.get(brandId) ?? {
   brandId, pairs: 0, ratedCurrent: 0, maximumCurrent: 0, minimumCurrent: 0,
   compressorFrequency: 0, compressorFrequencyPartial: 0, mca: 0,

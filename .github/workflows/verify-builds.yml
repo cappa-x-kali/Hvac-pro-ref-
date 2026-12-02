@@ -47,6 +47,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: npm test
+      - run: bun run --cwd packages/mobile typecheck
       - run: bun run expo prebuild --platform android --no-install
         working-directory: packages/mobile
       - run: bash gradlew :app:assembleRelease --no-daemon

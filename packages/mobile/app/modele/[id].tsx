@@ -149,7 +149,7 @@ export default function ModelScreen() {
           <T>Alimentation / Supply: {m.voltage ?? "Non documenté / Not documented"}</T>
           <T v="small">Fréquence compresseur Inverter / Compressor frequency: {compressorFrequencyFor(official).label}</T>
           {"maxBreaker" in official ? <T>Disjoncteur maximal / Max. breaker: {official.maxBreaker} A</T> : null}
-          <T>MCA (outdoor): {official.mcaOutdoor === undefined ? "N/D" : `${official.mcaOutdoor} A`} · {"protectionLabel" in official ? official.protectionLabel : "MOCP"}: {official.mocpOutdoor === undefined ? "N/D" : `${official.mocpOutdoor} A`}</T>
+          <T>MCA (outdoor): {official.mcaOutdoor === undefined ? "N/D" : `${official.mcaOutdoor} A`} · {"protectionLabel" in official ? official.protectionLabel : "MOCP"}: {!("mocpOutdoor" in official) || official.mocpOutdoor === undefined ? "N/D" : `${official.mocpOutdoor} A`}</T>
           {"supplyRange" in official ? <T>Plage de tension / Supply range: {official.supplyRange.minV}–{official.supplyRange.maxV} V</T> : null}
           {"compressorRatings" in official ? <>
             <T>LRA compresseur / Compressor LRA: {official.compressorRatings.lra} A</T>
@@ -157,7 +157,7 @@ export default function ModelScreen() {
           </> : official.brandId === "lg" ? <T>RLA / LRA: Non documenté / Not documented</T> : null}
           {"fanOutdoorRatedOutputW" in official ? <T>Puissance nominale du moteur du ventilateur extérieur / Outdoor fan motor rated output: {official.fanOutdoorRatedOutputW} W</T> : null}
           {"ratedInputW" in official ? <T>Puissance absorbée nominale / Rated input: {official.ratedInputW.cooling} W (climatisation / cooling) · {official.ratedInputW.heating} W (chauffage / heating)</T> : null}
-          {official.mcaIndoor !== undefined ? <T>MCA (indoor): {official.mcaIndoor} A{"indoorElectricalPage" in official ? ` · p. ${official.indoorElectricalPage}` : ""}</T> : null}
+          {"mcaIndoor" in official && official.mcaIndoor !== undefined ? <T>MCA (indoor): {official.mcaIndoor} A{"indoorElectricalPage" in official ? ` · p. ${official.indoorElectricalPage}` : ""}</T> : null}
           {"compressorLRA" in official ? <T>LRA compresseur / Compressor LRA: {official.compressorLRA} A</T> : null}
           {"capacityRangeBtuh" in official ? <>
             <T>Climatisation / Cooling: {official.capacityRangeBtuh.cooling[1]} BTU/h · min–max {official.capacityRangeBtuh.cooling[0]}–{official.capacityRangeBtuh.cooling[2]}</T>
@@ -165,7 +165,7 @@ export default function ModelScreen() {
           </> : null}
           {"matchedCapacityBtuh" in official ? <T>Climatisation / Cooling: {official.matchedCapacityBtuh.cooling} BTU/h · Chauffage / Heating: {official.matchedCapacityBtuh.heating} BTU/h</T> : null}
           {"seasonalEfficiency" in official ? <T>SEER2: {official.seasonalEfficiency.seer2} · HSPF2: {official.seasonalEfficiency.hspf2} · EER2: {official.seasonalEfficiency.eer2 ?? "N/D"}</T> : null}
-          {"legacyEfficiency" in official ? <T>SEER: {official.legacyEfficiency.seer} · EER: {official.legacyEfficiency.eer} · HSPF: {official.legacyEfficiency.hspf}</T> : null}
+          {"legacyEfficiency" in official ? <T>SEER: {official.legacyEfficiency.seer} · EER: {"eer" in official.legacyEfficiency ? official.legacyEfficiency.eer : "N/D"} · HSPF: {official.legacyEfficiency.hspf}</T> : null}
           {"chargeSpecification" in official ? <T>Charge publiée / Listed charge: {official.chargeSpecification.oz} oz · p. {official.chargeSpecification.page}</T> : null}
           {"lgOperating" in official ? <>
             <T>Climatisation / Cooling: {official.lgOperating.outdoorCoolingDbF.join(" à / to ")} °F DB</T>
@@ -227,7 +227,7 @@ export default function ModelScreen() {
           </> : null}
           {"compressorModel" in official ? <T>Modèle du compresseur / Compressor model: {official.compressorModel}</T> : null}
           {"compressorRLA" in official ? <T>RLA compresseur / Compressor RLA: {official.compressorRLA} A</T> : null}
-          <T>FLA (indoor fan): {official.fanIndoorFLA === undefined ? "N/D" : `${official.fanIndoorFLA} A`} · FLA (outdoor fan): {official.fanOutdoorFLA === undefined ? "N/D" : `${official.fanOutdoorFLA} A`}</T>
+          <T>FLA (indoor fan): {!("fanIndoorFLA" in official) || official.fanIndoorFLA === undefined ? "N/D" : `${official.fanIndoorFLA} A`} · FLA (outdoor fan): {!("fanOutdoorFLA" in official) || official.fanOutdoorFLA === undefined ? "N/D" : `${official.fanOutdoorFLA} A`}</T>
           {"cassettePerformance" in official ? <>
             <T>Climatisation / Cooling: {official.cassettePerformance.coolingBtuh} BTU/h</T>
             <T>Chauffage / Heating: {official.cassettePerformance.heatingBtuh} BTU/h</T>
@@ -239,7 +239,7 @@ export default function ModelScreen() {
             <T>Capacité chauffage / Heating: {official.thermalCapacity.heatingMin}–{official.thermalCapacity.heatingMax} BTU/h</T>
             <T>SEER2: {official.thermalCapacity.seer2} · HSPF2 (IV): {official.thermalCapacity.hspf2RegionIV}</T>
           </> : null}
-          {official.performance ? <>
+          {"performance" in official && official.performance ? <>
             <T>Climatisation / Cooling ({official.performance.cooling.outdoorC} °C): {official.performance.cooling.minW}–{official.performance.cooling.maxW} W · nominal / rated {official.performance.cooling.ratedW} W</T>
             <T>Chauffage / Heating ({official.performance.heating.outdoorC} °C): {official.performance.heating.minW}–{official.performance.heating.maxW} W · nominal / rated {official.performance.heating.ratedW} W</T>
             <T v="small">Conditions d’essai / Test conditions: PDF p. {official.performance.page}</T>
@@ -258,13 +258,13 @@ export default function ModelScreen() {
             <Btn label="Manuel de service / Service manual" onPress={() => openUrl(official.serviceSpecification.url)} />
           </> : null}
           {"marketConfirmationUrl" in official ? <Btn label="Fiche LG Canada / LG Canada product page" onPress={() => openUrl(official.marketConfirmationUrl)} /> : null}
-          {official.compressorWinding ? <>
+          {"compressorWinding" in official && official.compressorWinding ? <>
             <T>Enroulements compresseur / Compressor windings</T>
             <T>U-V / U-W / V-W : {official.compressorWinding.minOhm.toFixed(2)}–{official.compressorWinding.maxOhm.toFixed(2)} Ω</T>
             <T v="small">{official.compressorWinding.minC} à/to {official.compressorWinding.maxC} °C · OBH875B · section 10-4. Hors tension, vérifier l’absence de tension et déconnecter le compresseur / Isolate power, verify absence of voltage and disconnect compressor.</T>
             <Btn label="OBH875B · p. 66" onPress={() => openUrl(`${gsServiceUrl}#page=66`)} />
           </> : null}
-          {thermistors && official.componentResistance ? <>
+          {thermistors && "componentResistance" in official && official.componentResistance ? <>
             <T>Résistances des composants / Component resistance</T>
             <T>LEV : {official.componentResistance.lev.minOhm}–{official.componentResistance.lev.maxOhm} Ω · {official.componentResistance.lev.pairs.join(' / ')}</T>
             <T>Chauffage dégivrage / Defrost heater : {official.componentResistance.defrostHeater.minOhm}–{official.componentResistance.defrostHeater.maxOhm} Ω</T>
