@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { attachmentFilename as name } from '../packages/mobile/lib/attachment-name.ts';
+const n='abc123456789';
+assert.equal(name('../../manuel.pdf',1,n),'1-abc123456789-manuel.pdf');
+assert.equal(name('C:\\docs\\manuel.pdf',1,n),'1-abc123456789-manuel.pdf');
+assert.equal(name('..',1,n),'1-abc123456789-fichier');
+assert.equal(name('',1,n),'1-abc123456789-fichier');
+assert.ok(name('é'.repeat(300)+'.pdf',1,n).endsWith('.pdf'));
+assert.ok(name('x'.repeat(300)+'.pdf',1,n).length<140);
+assert.notEqual(name('a.pdf',1,n),name('a.pdf',1,'abc123456780'));
+assert.throws(()=>name('a',1,'../bad'));
+assert.throws(()=>name('a',-1,n));
+console.log('Noms de pièces jointes : 9/9');

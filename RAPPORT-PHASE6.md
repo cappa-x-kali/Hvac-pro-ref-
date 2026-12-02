@@ -1,0 +1,2 @@
+# Phase 6 — préparation des logos
+Registre des logos locaux, affichage par identifiant de marque dans BrandAvatar, fond blanc et proportions conservées, initiales en secours. Inventaire dans docs/brand-logo-inventory.json. Aucun logo tiers intégré : autorisations non obtenues. La validation logicielle exige une référence de permission mais ne vérifie pas juridiquement cette permission. Les photos et données précédentes sont conservées. Tests Node exécutés; compilation TypeScript complète et Android non exécutées.
