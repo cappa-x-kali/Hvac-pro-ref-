@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import {
   Activity,
   ArrowUpRight,
@@ -57,7 +58,7 @@ export default function Index() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,_rgba(27,126,191,0.28),_transparent_65%)]" />
       <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-7 sm:px-8">
         <header className="flex items-center justify-between gap-4">
-          <a href="/" className="flex items-center gap-3" aria-label="HVAC Pro Ref, accueil">
+          <Link href="/" className="flex items-center gap-3" aria-label="HVAC Pro Ref, accueil">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-200">
               <Wrench size={22} />
             </span>
@@ -65,10 +66,10 @@ export default function Index() {
               <span className="block text-sm font-bold tracking-[0.18em]">HVAC PRO REF</span>
               <span className="block text-xs text-slate-400">Référence technique HVAC/R</span>
             </span>
-          </a>
+          </Link>
           <nav className="flex items-center gap-4 text-sm text-slate-300">
             <a href="#fonctionnalites" className="hidden transition hover:text-white sm:inline">Fonctionnalités</a>
-            <a href="/confidentialite" className="transition hover:text-white">Confidentialité</a>
+            <Link href="/confidentialite" className="transition hover:text-white">Confidentialité</Link>
           </nav>
         </header>
 
@@ -89,9 +90,9 @@ export default function Index() {
               <a href="#fonctionnalites" className="inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200">
                 Explorer les outils <ArrowUpRight size={17} />
               </a>
-              <a href="/confidentialite" className="rounded-xl border border-white/15 px-5 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/5">
+              <Link href="/confidentialite" className="rounded-xl border border-white/15 px-5 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/5">
                 Politique de confidentialité
-              </a>
+              </Link>
             </div>
             <p className="mt-5 max-w-xl text-xs leading-5 text-slate-500">
               Les résultats de calcul et les données non sourcées sont indicatifs. Toujours confirmer avec la plaque signalétique, le manuel constructeur, les instruments et les règles applicables.
@@ -151,7 +152,7 @@ export default function Index() {
 
         <footer className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>HVAC Pro Ref · Outil d'aide technique pour HVAC/R</p>
-          <a href="/confidentialite" className="inline-flex items-center gap-1 transition hover:text-slate-200">Confidentialité <ArrowUpRight size={13} /></a>
+          <Link href="/confidentialite" className="inline-flex items-center gap-1 transition hover:text-slate-200">Confidentialité <ArrowUpRight size={13} /></Link>
         </footer>
       </div>
     </main>

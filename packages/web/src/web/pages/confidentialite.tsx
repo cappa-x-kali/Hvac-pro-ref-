@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 const SECTIONS: [string, string][] = [
   [
     "Données enregistrées sur l'appareil",
@@ -37,7 +38,7 @@ export default function Confidentialite() {
   return (
     <main className="min-h-screen bg-[#071427] px-5 py-12 text-slate-200 sm:px-8">
       <article className="mx-auto max-w-3xl">
-        <a href="/" className="text-sm text-cyan-300 hover:text-cyan-200">← HVAC Pro Ref</a>
+        <Link href="/" className="text-sm text-cyan-300 hover:text-cyan-200">← HVAC Pro Ref</Link>
         <h1 className="mt-6 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Politique de confidentialité</h1>
         <p className="mt-3 text-sm text-slate-500">HVAC Pro Ref · Révision du 8 novembre 2026</p>
         <p className="mt-7 rounded-xl border border-amber-300/20 bg-amber-300/5 p-4 text-sm leading-6 text-amber-100">
